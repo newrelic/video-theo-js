@@ -1,3 +1,6 @@
+## [1.0.1](https://github.com/newrelic/video-theo-js/compare/v1.0.0...v1.0.1) (2026-12-08)
+- **fix: Update Video-core Version**
+
 ## [1.0.0](https://github.com/newrelic/video-theo-js/compare/v0.0.1-beta...v1.0.0) (2026-10-26)
 
 ### Added
