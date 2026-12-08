@@ -35,7 +35,7 @@
   "author": "Peter Addo",
   "license": "New Relic",
   "dependencies": {
-    "@newrelic/video-core": "^5.1.0",
+    "@newrelic/video-core": "^5.2.0",
     "theoplayer": "^10.5.1"
   },
   "devDependencies": {
@@ -73,6 +73,7 @@
     "LICENSE"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }
