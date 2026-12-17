@@ -46,6 +46,15 @@ export default class TheoTracker extends nrvideo.VideoTracker {
     return this.player.duration * 1000;
   }
 
+  isLive() {
+    // THEO's own duration is Infinity for live streams, and is only valid
+    // once readyState reaches HAVE_METADATA (1).
+    if (!this.player || !(this.player.readyState >= 1)) return null;
+    const duration = this.player.duration;
+    if (Number.isNaN(duration)) return null;
+    return duration === Infinity;
+  }
+
   getSrc() {
     if (!this.player || !this.player.source) {
       return null;
