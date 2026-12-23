@@ -73,6 +73,41 @@ describe('getDuration', () => {
   });
 });
 
+describe('isLive', () => {
+  let tracker;
+
+  beforeEach(() => {
+    tracker = new TheoTracker(makePlayer(), {});
+    tracker.player.readyState = 1;
+  });
+
+  it('should return true for a live stream (Infinity duration)', () => {
+    tracker.player.duration = Infinity;
+    expect(tracker.isLive()).toBe(true);
+  });
+
+  it('should return false for VOD (finite duration)', () => {
+    tracker.player.duration = 120;
+    expect(tracker.isLive()).toBe(false);
+  });
+
+  it('should return null before metadata loads (readyState 0)', () => {
+    tracker.player.readyState = 0;
+    tracker.player.duration = 0;
+    expect(tracker.isLive()).toBeNull();
+  });
+
+  it('should return null when readyState is unavailable', () => {
+    delete tracker.player.readyState;
+    expect(tracker.isLive()).toBeNull();
+  });
+
+  it('should return null for a NaN duration', () => {
+    tracker.player.duration = NaN;
+    expect(tracker.isLive()).toBeNull();
+  });
+});
+
 describe('getSrc', () => {
   let tracker;
 

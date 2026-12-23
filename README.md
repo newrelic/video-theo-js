@@ -110,6 +110,8 @@ Before using the tracker, ensure you have:
 - **New Relic Account** - Active New Relic account with valid application credentials (`beacon`, `applicationId`, `licenseKey`)
 - **THEOplayer** - THEOplayer integrated in your application with a valid Web SDK license
 
+THEOplayer is supplied by your application, either loaded with a script tag or installed from your own `package.json`. It is not a dependency of this tracker.
+
 ## Usage
 
 ### Browser Player Setup
